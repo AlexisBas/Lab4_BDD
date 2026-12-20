@@ -1,0 +1,1117 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "API Ventas Internacionales - SBD Lab 2",
+        "description": "Acceso a los datos integrados por el ETL (CSV + JSON + API del Banco Mundial) en MySQL.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/pedidos": {
+            "get": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Lista pedidos con paginación y filtros",
+                "operationId": "listar_pedidos_pedidos_get",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Número de página",
+                            "default": 1,
+                            "title": "Page"
+                        },
+                        "description": "Número de página"
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "description": "Registros por página (máx. 100)",
+                            "default": 20,
+                            "title": "Size"
+                        },
+                        "description": "Registros por página (máx. 100)"
+                    },
+                    {
+                        "name": "estado",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "pendiente",
+                                        "enviado",
+                                        "entregado",
+                                        "cancelado"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Estado"
+                        }
+                    },
+                    {
+                        "name": "pais",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z]{2}$"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Código ISO del país, ej. EC",
+                            "title": "Pais"
+                        },
+                        "description": "Código ISO del país, ej. EC"
+                    },
+                    {
+                        "name": "cliente_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Cliente Id"
+                        }
+                    },
+                    {
+                        "name": "fecha_desde",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Fecha Desde"
+                        }
+                    },
+                    {
+                        "name": "fecha_hasta",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Fecha Hasta"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginaPedidos"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos de entrada inválidos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Crea un pedido con varios productos en UNA transacción",
+                "description": "BEGIN -> INSERT pedido -> por cada ítem: descuenta stock + INSERT detalle -> COMMIT.\nSi cualquier paso falla (cliente o producto inexistente, stock insuficiente) se hace\nROLLBACK de todo: no queda el pedido ni se descuenta stock de los ítems anteriores.",
+                "operationId": "crear_pedido_pedidos_post",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PedidoIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PedidoOut"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos de entrada inválidos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto de integridad (FK, UNIQUE, CHECK o regla de negocio)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pedidos/{pedido_id}": {
+            "get": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Obtiene un pedido con su detalle",
+                "operationId": "obtener_pedido_pedidos__pedido_id__get",
+                "parameters": [
+                    {
+                        "name": "pedido_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Pedido Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PedidoOut"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Recurso no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Cambia el estado de un pedido",
+                "operationId": "actualizar_estado_pedidos__pedido_id__patch",
+                "parameters": [
+                    {
+                        "name": "pedido_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Pedido Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PedidoPatch"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PedidoOut"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos de entrada inválidos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Recurso no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto de integridad (FK, UNIQUE, CHECK o regla de negocio)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Elimina un pedido pendiente o cancelado",
+                "operationId": "eliminar_pedido_pedidos__pedido_id__delete",
+                "parameters": [
+                    {
+                        "name": "pedido_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Pedido Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "404": {
+                        "description": "Recurso no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto de integridad (FK, UNIQUE, CHECK o regla de negocio)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/reportes/ventas-por-pais": {
+            "get": {
+                "tags": [
+                    "Reportes"
+                ],
+                "summary": "Ventas, pedidos, clientes y ticket promedio por país",
+                "operationId": "ventas_por_pais_reportes_ventas_por_pais_get",
+                "parameters": [
+                    {
+                        "name": "fecha_desde",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Fecha Desde"
+                        }
+                    },
+                    {
+                        "name": "fecha_hasta",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Fecha Hasta"
+                        }
+                    },
+                    {
+                        "name": "incluir_cancelados",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Incluir Cancelados"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReporteVentas"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos de entrada inválidos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/clientes": {
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Registra un cliente (email único)",
+                "operationId": "crear_cliente_clientes_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ClienteIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClienteOut"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos de entrada inválidos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto de integridad (FK, UNIQUE, CHECK o regla de negocio)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Lista productos con su stock",
+                "operationId": "listar_productos_productos_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ClienteIn": {
+                "properties": {
+                    "nombre": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 2,
+                        "title": "Nombre",
+                        "examples": [
+                            "María Torres"
+                        ]
+                    },
+                    "email": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                        "title": "Email",
+                        "examples": [
+                            "maria.torres@correo.com"
+                        ]
+                    },
+                    "pais_codigo": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{2}$",
+                        "title": "Pais Codigo",
+                        "examples": [
+                            "EC"
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "nombre",
+                    "email",
+                    "pais_codigo"
+                ],
+                "title": "ClienteIn"
+            },
+            "ClienteOut": {
+                "properties": {
+                    "cliente_id": {
+                        "type": "integer",
+                        "title": "Cliente Id"
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "title": "Nombre"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "pais_codigo": {
+                        "type": "string",
+                        "title": "Pais Codigo"
+                    },
+                    "fecha_registro": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Fecha Registro"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cliente_id",
+                    "nombre",
+                    "email",
+                    "pais_codigo",
+                    "fecha_registro"
+                ],
+                "title": "ClienteOut"
+            },
+            "ClienteResumen": {
+                "properties": {
+                    "cliente_id": {
+                        "type": "integer",
+                        "title": "Cliente Id"
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "title": "Nombre"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "pais": {
+                        "type": "string",
+                        "title": "Pais"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cliente_id",
+                    "nombre",
+                    "email",
+                    "pais"
+                ],
+                "title": "ClienteResumen"
+            },
+            "Error": {
+                "properties": {
+                    "detail": {
+                        "type": "string",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "detail"
+                ],
+                "title": "Error"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "ItemIn": {
+                "properties": {
+                    "producto_id": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Producto Id",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "cantidad": {
+                        "type": "integer",
+                        "maximum": 1000.0,
+                        "exclusiveMinimum": 0.0,
+                        "title": "Cantidad",
+                        "examples": [
+                            2
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "producto_id",
+                    "cantidad"
+                ],
+                "title": "ItemIn"
+            },
+            "ItemOut": {
+                "properties": {
+                    "producto_id": {
+                        "type": "integer",
+                        "title": "Producto Id"
+                    },
+                    "sku": {
+                        "type": "string",
+                        "title": "Sku"
+                    },
+                    "producto": {
+                        "type": "string",
+                        "title": "Producto"
+                    },
+                    "cantidad": {
+                        "type": "integer",
+                        "title": "Cantidad"
+                    },
+                    "precio_unitario": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Precio Unitario"
+                    },
+                    "subtotal": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Subtotal"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "producto_id",
+                    "sku",
+                    "producto",
+                    "cantidad",
+                    "precio_unitario",
+                    "subtotal"
+                ],
+                "title": "ItemOut"
+            },
+            "PaginaPedidos": {
+                "properties": {
+                    "page": {
+                        "type": "integer",
+                        "title": "Page"
+                    },
+                    "size": {
+                        "type": "integer",
+                        "title": "Size"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "pages": {
+                        "type": "integer",
+                        "title": "Pages"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/PedidoResumen"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "page",
+                    "size",
+                    "total",
+                    "pages",
+                    "items"
+                ],
+                "title": "PaginaPedidos"
+            },
+            "PedidoIn": {
+                "properties": {
+                    "cliente_id": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Cliente Id",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "fecha": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fecha",
+                        "description": "Si se omite, se usa la fecha de hoy"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/ItemIn"
+                        },
+                        "type": "array",
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "title": "Items"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cliente_id",
+                    "items"
+                ],
+                "title": "PedidoIn"
+            },
+            "PedidoOut": {
+                "properties": {
+                    "pedido_id": {
+                        "type": "integer",
+                        "title": "Pedido Id"
+                    },
+                    "codigo": {
+                        "type": "string",
+                        "title": "Codigo"
+                    },
+                    "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Fecha"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "enum": [
+                            "pendiente",
+                            "enviado",
+                            "entregado",
+                            "cancelado"
+                        ],
+                        "title": "Estado"
+                    },
+                    "total": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Total"
+                    },
+                    "cliente": {
+                        "$ref": "#/components/schemas/ClienteResumen"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/ItemOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "pedido_id",
+                    "codigo",
+                    "fecha",
+                    "estado",
+                    "total",
+                    "cliente",
+                    "items"
+                ],
+                "title": "PedidoOut"
+            },
+            "PedidoPatch": {
+                "properties": {
+                    "estado": {
+                        "type": "string",
+                        "enum": [
+                            "pendiente",
+                            "enviado",
+                            "entregado",
+                            "cancelado"
+                        ],
+                        "title": "Estado"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "estado"
+                ],
+                "title": "PedidoPatch"
+            },
+            "PedidoResumen": {
+                "properties": {
+                    "pedido_id": {
+                        "type": "integer",
+                        "title": "Pedido Id"
+                    },
+                    "codigo": {
+                        "type": "string",
+                        "title": "Codigo"
+                    },
+                    "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Fecha"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "enum": [
+                            "pendiente",
+                            "enviado",
+                            "entregado",
+                            "cancelado"
+                        ],
+                        "title": "Estado"
+                    },
+                    "total": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Total"
+                    },
+                    "cliente_id": {
+                        "type": "integer",
+                        "title": "Cliente Id"
+                    },
+                    "cliente": {
+                        "type": "string",
+                        "title": "Cliente"
+                    },
+                    "pais": {
+                        "type": "string",
+                        "title": "Pais"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "pedido_id",
+                    "codigo",
+                    "fecha",
+                    "estado",
+                    "total",
+                    "cliente_id",
+                    "cliente",
+                    "pais"
+                ],
+                "title": "PedidoResumen"
+            },
+            "ReporteVentas": {
+                "properties": {
+                    "fecha_desde": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fecha Desde"
+                    },
+                    "fecha_hasta": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fecha Hasta"
+                    },
+                    "total_ventas": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Total Ventas"
+                    },
+                    "filas": {
+                        "items": {
+                            "$ref": "#/components/schemas/VentaPais"
+                        },
+                        "type": "array",
+                        "title": "Filas"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "fecha_desde",
+                    "fecha_hasta",
+                    "total_ventas",
+                    "filas"
+                ],
+                "title": "ReporteVentas"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            },
+            "VentaPais": {
+                "properties": {
+                    "codigo_iso": {
+                        "type": "string",
+                        "title": "Codigo Iso"
+                    },
+                    "pais": {
+                        "type": "string",
+                        "title": "Pais"
+                    },
+                    "pedidos": {
+                        "type": "integer",
+                        "title": "Pedidos"
+                    },
+                    "clientes": {
+                        "type": "integer",
+                        "title": "Clientes"
+                    },
+                    "unidades": {
+                        "type": "integer",
+                        "title": "Unidades"
+                    },
+                    "ventas": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Ventas"
+                    },
+                    "ticket_promedio": {
+                        "type": "string",
+                        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                        "title": "Ticket Promedio"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "codigo_iso",
+                    "pais",
+                    "pedidos",
+                    "clientes",
+                    "unidades",
+                    "ventas",
+                    "ticket_promedio"
+                ],
+                "title": "VentaPais"
+            }
+        }
+    }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "caso": "Q1 Listado filtrado por estado",
+    "endpoint": "/pedidos?estado=pendiente&page=1&size=20",
+    "fase": "antes",
+    "sql_ms": 78.84,
+    "api_ms": 141.47,
+    "api_p95_ms": 154.48
+  },
+  {
+    "caso": "Q2 Listado por rango de fechas",
+    "endpoint": "/pedidos?fecha_desde=2025-06-01&fecha_hasta=2025-06-07&page=1&size=20",
+    "fase": "antes",
+    "sql_ms": 66.42,
+    "api_ms": 132.93,
+    "api_p95_ms": 145.77
+  },
+  {
+    "caso": "Q3 Reporte ventas por país (1 mes)",
+    "endpoint": "/reportes/ventas-por-pais?fecha_desde=2025-06-01&fecha_hasta=2025-06-30",
+    "fase": "antes",
+    "sql_ms": 147.83,
+    "api_ms": 166.88,
+    "api_p95_ms": 191.33
+  },
+  {
+    "caso": "Q1 Listado filtrado por estado",
+    "endpoint": "/pedidos?estado=pendiente&page=1&size=20",
+    "fase": "despues",
+    "sql_ms": 4.67,
+    "api_ms": 24.09,
+    "api_p95_ms": 26.8
+  },
+  {
+    "caso": "Q2 Listado por rango de fechas",
+    "endpoint": "/pedidos?fecha_desde=2025-06-01&fecha_hasta=2025-06-07&page=1&size=20",
+    "fase": "despues",
+    "sql_ms": 1.64,
+    "api_ms": 16.89,
+    "api_p95_ms": 19.03
+  },
+  {
+    "caso": "Q3 Reporte ventas por país (1 mes)",
+    "endpoint": "/reportes/ventas-por-pais?fecha_desde=2025-06-01&fecha_hasta=2025-06-30",
+    "fase": "despues",
+    "sql_ms": 99.74,
+    "api_ms": 126.89,
+    "api_p95_ms": 138.98
+  }
+]

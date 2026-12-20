@@ -1,0 +1,269 @@
+{
+  "fuente": "Catálogo interno de productos",
+  "version": "2025.12",
+  "categorias": [
+    {
+      "categoria": "Electrónica",
+      "productos": [
+        {
+          "sku": "SKU-0001",
+          "nombre": "Laptop 14 pulgadas",
+          "precio": "1,099.00",
+          "stock": 100,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0002",
+          "nombre": "Monitor 27 4K",
+          "precio": 349.9,
+          "stock": 203,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0003",
+          "nombre": "Teclado mecánico",
+          "precio": "$79.50",
+          "stock": 297,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0004",
+          "nombre": "Mouse inalámbrico",
+          "precio": 24.99,
+          "stock": 302,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0005",
+          "nombre": "Audífonos Bluetooth",
+          "precio": 59.9,
+          "stock": 371,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0006",
+          "nombre": "Tablet 10 pulgadas",
+          "precio": 289.0,
+          "stock": 92,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0007",
+          "nombre": "Disco SSD 1TB",
+          "precio": 94.75,
+          "stock": 154,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "categoria": "Hogar",
+      "productos": [
+        {
+          "sku": "SKU-0008",
+          "nombre": "Cafetera espresso",
+          "precio": 159.0,
+          "stock": 347,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0009",
+          "nombre": "  licuadora 1.5l  ",
+          "precio": 64.9,
+          "stock": 358,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0010",
+          "nombre": "Lámpara LED escritorio",
+          "precio": 32.5,
+          "stock": 324,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0011",
+          "nombre": "Juego de sábanas",
+          "precio": 45.0,
+          "stock": 255,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0012",
+          "nombre": "Aspiradora robot",
+          "precio": 249.0,
+          "stock": 333,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0013",
+          "nombre": "Freidora de aire",
+          "precio": 119.9,
+          "stock": 320,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0008",
+          "nombre": "Cafetera espresso",
+          "precio": 159.0,
+          "stock": 347,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "categoria": "Deportes",
+      "productos": [
+        {
+          "sku": "SKU-0014",
+          "nombre": "Balón de fútbol",
+          "precio": 29.9,
+          "stock": 291,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0015",
+          "nombre": "Bicicleta montaña",
+          "precio": 499.0,
+          "stock": 340,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0016",
+          "nombre": "Mat de yoga",
+          "precio": 22.0,
+          "stock": 265,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0017",
+          "nombre": "Mancuernas 10kg",
+          "precio": 54.0,
+          "stock": 162,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0018",
+          "nombre": "Zapatillas running",
+          "precio": 89.9,
+          "stock": 41,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0019",
+          "nombre": "Botella térmica",
+          "precio": 18.5,
+          "stock": 354,
+          "activo": true
+        },
+        {
+          "sku": "SKU-9001",
+          "nombre": "Producto sin precio",
+          "precio": null,
+          "stock": 10,
+          "activo": true
+        },
+        {
+          "sku": "SKU-9002",
+          "nombre": "Producto precio negativo",
+          "precio": -15.0,
+          "stock": 5,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "categoria": "Libros",
+      "productos": [
+        {
+          "sku": "SKU-0020",
+          "nombre": "Fundamentos de Bases de Datos",
+          "precio": 65.0,
+          "stock": null,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0021",
+          "nombre": "Python para Análisis de Datos",
+          "precio": 48.9,
+          "stock": 96,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0022",
+          "nombre": "Clean Code",
+          "precio": 42.0,
+          "stock": 187,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0023",
+          "nombre": "Diseño de APIs REST",
+          "precio": 39.9,
+          "stock": 90,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0024",
+          "nombre": "Estructuras de Datos",
+          "precio": 51.0,
+          "stock": 270,
+          "activo": true
+        },
+        {
+          "sku": "sku-9003 ",
+          "nombre": null,
+          "precio": 20.0,
+          "stock": 3,
+          "activo": true
+        }
+      ]
+    },
+    {
+      "categoria": "  oficina ",
+      "productos": [
+        {
+          "sku": "SKU-0025",
+          "nombre": "Silla ergonómica",
+          "precio": 189.0,
+          "stock": 45,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0026",
+          "nombre": "Escritorio ajustable",
+          "precio": 329.0,
+          "stock": 390,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0027",
+          "nombre": "Pizarra blanca",
+          "precio": 35.0,
+          "stock": 291,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0028",
+          "nombre": "Organizador de cables",
+          "precio": 12.9,
+          "stock": 387,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0029",
+          "nombre": "Impresora multifunción",
+          "precio": 179.0,
+          "stock": 200,
+          "activo": true
+        },
+        {
+          "sku": "SKU-0030",
+          "nombre": "Resma de papel A4",
+          "precio": 6.5,
+          "stock": 147,
+          "activo": true
+        }
+      ]
+    }
+  ]
+}

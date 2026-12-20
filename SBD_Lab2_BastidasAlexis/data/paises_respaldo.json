@@ -1,0 +1,116 @@
+{
+  "nota": "Copia de respaldo con el mismo formato de la API del Banco Mundial (api.worldbank.org/v2). Solo se usa si no hay internet.",
+  "paises": [
+    {
+      "id": "ECU",
+      "iso2Code": "EC",
+      "name": "Ecuador",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Quito"
+    },
+    {
+      "id": "COL",
+      "iso2Code": "CO",
+      "name": "Colombia",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Bogota"
+    },
+    {
+      "id": "PER",
+      "iso2Code": "PE",
+      "name": "Peru",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Lima"
+    },
+    {
+      "id": "CHL",
+      "iso2Code": "CL",
+      "name": "Chile",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Santiago"
+    },
+    {
+      "id": "ARG",
+      "iso2Code": "AR",
+      "name": "Argentina",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Buenos Aires"
+    },
+    {
+      "id": "MEX",
+      "iso2Code": "MX",
+      "name": "Mexico",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Mexico City"
+    },
+    {
+      "id": "USA",
+      "iso2Code": "US",
+      "name": "United States",
+      "region": {
+        "value": "North America"
+      },
+      "capitalCity": "Washington D.C."
+    },
+    {
+      "id": "ESP",
+      "iso2Code": "ES",
+      "name": "Spain",
+      "region": {
+        "value": "Europe & Central Asia"
+      },
+      "capitalCity": "Madrid"
+    },
+    {
+      "id": "BRA",
+      "iso2Code": "BR",
+      "name": "Brazil",
+      "region": {
+        "value": "Latin America & Caribbean "
+      },
+      "capitalCity": "Brasilia"
+    },
+    {
+      "id": "DEU",
+      "iso2Code": "DE",
+      "name": "Germany",
+      "region": {
+        "value": "Europe & Central Asia"
+      },
+      "capitalCity": "Berlin"
+    },
+    {
+      "id": "WLD",
+      "iso2Code": "1W",
+      "name": "World",
+      "region": {
+        "value": "Aggregates"
+      },
+      "capitalCity": ""
+    }
+  ],
+  "poblacion": {
+    "EC": 18135478,
+    "CO": 52886363,
+    "PE": 34352719,
+    "CL": 19764771,
+    "AR": 46654581,
+    "MX": 129739759,
+    "US": 336806231,
+    "ES": 48373336,
+    "BR": 216422446,
+    "DE": 84482267
+  }
+}

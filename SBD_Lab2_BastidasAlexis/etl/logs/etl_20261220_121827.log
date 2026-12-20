@@ -1,0 +1,5 @@
+12:18:27 | INFO    | ===== INICIO DEL PIPELINE ETL =====
+12:18:27 | INFO    | EXTRACT  | API REST Countries: GET https://restcountries.com/v3.1/all?fields=name,cca2,capital,region,population
+12:18:28 | INFO    | EXTRACT  | API respondió HTTP 200 con 3 países
+12:18:28 | INFO    | EXTRACT  | productos.json: 34 productos en 5 categorías
+12:18:28 | INFO    | EXTRACT  | pedidos.csv: 267 filas, columnas ['codigo_pedido', 'fecha', 'cliente_nombre', 'cliente_email', 'pais_codigo', 'sku', 'cantidad', 'estado']

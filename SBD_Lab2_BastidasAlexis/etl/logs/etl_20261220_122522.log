@@ -1,0 +1,15 @@
+12:25:22 | INFO    | ===== INICIO DEL PIPELINE ETL =====
+12:25:23 | INFO    | EXTRACT  | API Banco Mundial: GET https://api.worldbank.org/v2/country?format=json&per_page=400
+12:25:23 | INFO    | EXTRACT  | API respondió HTTP 200 con 296 registros (total según API: 296)
+12:25:23 | INFO    | EXTRACT  | API Banco Mundial: GET https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=400
+12:25:24 | INFO    | EXTRACT  | API respondió HTTP 200 con 265 valores de población
+12:25:24 | INFO    | EXTRACT  | productos.json: 34 productos en 5 categorías
+12:25:24 | INFO    | EXTRACT  | pedidos.csv: 267 filas, columnas ['codigo_pedido', 'fecha', 'cliente_nombre', 'cliente_email', 'pais_codigo', 'sku', 'cantidad', 'estado']
+12:25:24 | INFO    | TRANSFORM| paises: 217 válidos, 79 rechazados
+12:25:24 | INFO    | TRANSFORM| productos: 30 válidos, 1 duplicados, 3 rechazados
+12:25:24 | INFO    | TRANSFORM| pedidos.csv: 253 filas válidas -> 44 clientes, 121 pedidos, 253 detalles
+12:25:24 | INFO    | LOAD     | BEGIN (transacción única)
+12:25:24 | INFO    | LOAD     | COMMIT realizado
+12:25:24 | INFO    | Archivos generados: etl/logs/metricas_etl.json, etl/logs/rechazados.csv, etl/logs/etl_20261220_122522.log
+12:25:24 | INFO    | Conteo final en MySQL: {'paises': 217, 'categorias': 5, 'productos': 30, 'clientes': 44, 'pedidos': 121, 'detalle_pedido': 253}
+12:25:24 | INFO    | ===== FIN DEL PIPELINE ETL (OK) =====

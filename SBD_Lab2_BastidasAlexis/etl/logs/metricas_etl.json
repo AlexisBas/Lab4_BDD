@@ -1,0 +1,29 @@
+{
+  "fecha_ejecucion": "2026-12-20T12:27:57",
+  "exito": false,
+  "fuentes": {
+    "API paises": {
+      "leidos": 296,
+      "depurados": 96,
+      "duplicados": 0,
+      "rechazados": 79,
+      "validos": 217,
+      "origen": "API Banco Mundial"
+    },
+    "JSON productos": {
+      "leidos": 34,
+      "depurados": 10,
+      "duplicados": 1,
+      "rechazados": 3,
+      "validos": 30
+    },
+    "CSV pedidos": {
+      "leidos": 267,
+      "depurados": 86,
+      "duplicados": 3,
+      "rechazados": 11,
+      "validos": 253
+    }
+  },
+  "insertados": {}
+}

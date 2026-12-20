@@ -1,0 +1,37 @@
+===== Q1 Listado filtrado por estado  (DESPUES de índices)
+-- Endpoint: GET /pedidos?estado=pendiente&page=1&size=20
+-> Limit: 20 row(s)  (cost=15481 rows=20) (actual time=4.67..5.09 rows=20 loops=1)
+    -> Nested loop inner join  (cost=15481 rows=18960) (actual time=4.67..5.08 rows=20 loops=1)
+        -> Nested loop inner join  (cost=8845 rows=18960) (actual time=4.66..5.04 rows=20 loops=1)
+            -> Index lookup on p using idx_pedidos_estado_fecha (estado='pendiente') (reverse)  (cost=2209 rows=18960) (actual time=4.28..4.61 rows=20 loops=1)
+            -> Single-row index lookup on c using PRIMARY (cliente_id=p.cliente_id)  (cost=0.25 rows=1) (actual time=0.00252..0.00255 rows=1 loops=20)
+        -> Single-row index lookup on pa using PRIMARY (pais_id=c.pais_id)  (cost=0.25 rows=1) (actual time=0.00208..0.00211 rows=1 loops=20)
+
+
+===== Q2 Listado por rango de fechas  (DESPUES de índices)
+-- Endpoint: GET /pedidos?fecha_desde=2025-06-01&fecha_hasta=2025-06-07&page=1&size=20
+-> Limit: 20 row(s)  (cost=1110 rows=20) (actual time=0.976..1.05 rows=20 loops=1)
+    -> Nested loop inner join  (cost=1110 rows=965) (actual time=0.974..1.04 rows=20 loops=1)
+        -> Nested loop inner join  (cost=772 rows=965) (actual time=0.967..1 rows=20 loops=1)
+            -> Index range scan on p using idx_pedidos_fecha over ('2025-06-01' <= fecha <= '2025-06-07') (reverse), with index condition: ((p.fecha >= DATE'2025-06-01') and (p.fecha <= DATE'2025-06-07'))  (cost=435 rows=965) (actual time=0.956..0.962 rows=20 loops=1)
+            -> Single-row index lookup on c using PRIMARY (cliente_id=p.cliente_id)  (cost=0.25 rows=1) (actual time=0.00176..0.0018 rows=1 loops=20)
+        -> Single-row index lookup on pa using PRIMARY (pais_id=c.pais_id)  (cost=0.25 rows=1) (actual time=0.00178..0.00181 rows=1 loops=20)
+
+
+===== Q3 Reporte ventas por país (1 mes)  (DESPUES de índices)
+-- Endpoint: GET /reportes/ventas-por-pais?fecha_desde=2025-06-01&fecha_hasta=2025-06-30
+-> Sort: ventas DESC  (actual time=112..112 rows=10 loops=1)
+    -> Stream results  (actual time=103..112 rows=10 loops=1)
+        -> Group aggregate: count(distinct pedidos.pedido_id), count(distinct clientes.cliente_id), sum(detalle_pedido.cantidad), sum(tmp_field)  (actual time=103..112 rows=10 loops=1)
+            -> Sort: pa.pais_id, pa.codigo_iso, pa.nombre  (actual time=102..104 rows=7548 loops=1)
+                -> Stream results  (cost=4834 rows=4229) (actual time=1.62..89.1 rows=7548 loops=1)
+                    -> Nested loop inner join  (cost=4834 rows=4229) (actual time=1.61..80.5 rows=7548 loops=1)
+                        -> Nested loop inner join  (cost=3354 rows=2096) (actual time=1.58..38.2 rows=3764 loops=1)
+                            -> Nested loop inner join  (cost=2620 rows=2096) (actual time=1.57..27.9 rows=3764 loops=1)
+                                -> Filter: (p.estado <> 'cancelado')  (cost=1887 rows=2096) (actual time=1.56..18.3 rows=3764 loops=1)
+                                    -> Index range scan on p using idx_pedidos_fecha over ('2025-06-01' <= fecha <= '2025-06-30'), with index condition: ((p.fecha >= DATE'2025-06-01') and (p.fecha <= DATE'2025-06-30'))  (cost=1887 rows=4192) (actual time=1.56..17.1 rows=4192 loops=1)
+                                -> Single-row index lookup on c using PRIMARY (cliente_id=p.cliente_id)  (cost=0.25 rows=1) (actual time=0.00227..0.00231 rows=1 loops=3764)
+                            -> Single-row index lookup on pa using PRIMARY (pais_id=c.pais_id)  (cost=0.25 rows=1) (actual time=0.00245..0.00249 rows=1 loops=3764)
+                        -> Index lookup on d using uq_detalle_pedido_prod (pedido_id=p.pedido_id)  (cost=0.504 rows=2.02) (actual time=0.00964..0.0108 rows=2.01 loops=3764)
+
+

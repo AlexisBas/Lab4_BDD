@@ -1,0 +1,268 @@
+codigo_pedido,fecha,cliente_nombre,cliente_email,pais_codigo,sku,cantidad,estado
+PED-00109,2025-08-28,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0002,4,entregado
+PED-00064,2025-10-18,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0022,1,entregado
+PED-00035,24-Aug-2025,Daniela Flores,daniela.flores67@correo.com,ES,SKU-0018,4,cancelado
+PED-00024,2025-10-15,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0020,1,pendiente
+PED-00085,2025-06-08,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0018,2,cancelado
+PED-00039,2025-10-26,Ana Gómez,  ANA.GOMEZ50@CORREO.COM ,CO,SKU-0018,1,entregado
+PED-00078,28-Mar-2025,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0025,4,enviado
+PED-00014,2025-05-16,Paula Ortiz,paula.ortiz75@correo.com,BR,SKU-0004,3,pendiente
+PED-00069,2025-05-21,Mateo Ortiz,mateo.ortiz26@correo.com, ar,SKU-0007,1,ENTREGADO
+PED-00032,2025-01-06,Isabel Castro,isabel.castro50@correo.com,PE,SKU-0016,1,cancelado
+PED-00107,2025-09-26,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0003,2,entregado
+PED-00084,2025-07-10,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0014,4,enviado
+PED-00015,2025-11-27,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0017,3,cancelado
+PED-00019,2025-02-18,Gabriel Navarro,  GABRIEL.NAVARRO15@CORREO.COM ,US,SKU-0019,3,cancelado
+PED-00105,2025-07-27,Gabriel Gómez,gabriel.gomez84@correo.com, ar,SKU-0026,4,pendiente
+PED-00047,2025-11-12,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0004,4,entregado
+PED-00038,2025-06-03,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0024,1,entregado
+PED-00067,2025-09-08,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0002,4,entregado
+PED-90010,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,2,perdido
+PED-00010,01/04/2025,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0015,1,entregado
+PED-00022,2025-07-02,Ricardo Flores,  RICARDO.FLORES83@CORREO.COM ,BR,SKU-0029,3,pendiente
+PED-00016,2025-10-29,Camila Herrera,camila.herrera52@correo.com,AR,SKU-0011,3,pendiente
+PED-00103,2025-05-31,Isabel Flores,  ISABEL.FLORES97@CORREO.COM ,DE,SKU-0025,3,enviado
+PED-00120,2025-12-12,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0006,1,entregado
+PED-00036,2025-03-23,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0005,1,entregado.
+PED-00019,2025-02-18,Gabriel Navarro,gabriel.navarro15@correo.com,US,SKU-0028,4,ENTREGADO
+PED-90008,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,dos,enviado
+PED-00029,2025-05-22,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0009,2,entregado
+PED-00011,2025-01-03,Tomás Castro,tomas.castro61@correo.com,PE,SKU-0021,4,entregado.
+PED-00001,2025-06-27,Andrés Vargas,andres.vargas59@correo.com,PE,SKU-0025,1,cancelado
+PED-00117,2025-03-18,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0006,1,Pendiente 
+PED-00059,17/05/2025,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0009,4,entregado
+PED-00050,2025-10-15,María Pérez,maria.perez58@correo.com,DE,SKU-0029,4,entregado
+PED-00080,2025-02-17,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0024,3,entregado
+PED-90004,,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,2,enviado
+PED-00023,2025-03-04,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0011,1,entregado
+PED-00011,2025-01-03,Tomás Castro,tomas.castro61@correo.com,PE,SKU-0021,4,entregado.
+PED-00066,2025-12-03,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0012,4,cancelado
+PED-00019,18/02/2025,Gabriel Navarro,gabriel.navarro15@correo.com,US,SKU-0030,3,cancelado
+PED-00003,2025-11-13,Mateo Rodríguez,mateo.rodriguez1@correo.com,MX,SKU-0019,2,enviado
+PED-00074,2025-04-18,Gabriel Ortiz,gabriel.ortiz30@correo.com,CO,SKU-0017,3,entregado
+PED-00111,2025-05-13,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0006,1,pendiente
+PED-00002,01-Sep-2025,María Pérez,maria.perez58@correo.com,DE,SKU-0011,4,entregado
+PED-00059,2025-05-17,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0005,4,entregado
+PED-00063,18/06/2025,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0020,3,enviado
+PED-00006,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,2,enviado
+PED-00036,23/03/2025,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0016,3,cancelado
+PED-00113,17/07/2025,Andrés Morales,andres.morales59@correo.com, co,SKU-0015,2,entregado
+PED-00059,2025-05-17,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0011,4,entregado
+PED-00043,2025-06-11,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0006,1,entregado
+PED-00062,2025-09-21,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0003,1,entregado
+PED-00119,2025-10-30,Isabel Flores,isabel.flores26@correo.com,US,SKU-0008,2,pendiente
+PED-00020,2025-11-17,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0020,4,cancelado
+PED-00109,2025-08-28,Ana Gómez,  ANA.GOMEZ50@CORREO.COM ,CO,SKU-0030,2,entregado
+PED-00088,2025-03-16,Luis Flores,luis.flores70@correo.com,AR,SKU-0010,1,cancelado
+PED-90012,2025-11-25,,sin.nombre@correo.com,US,SKU-0022,2,enviado
+PED-00012,2025-06-30,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0018,2,enviado
+PED-00034,2025-04-30,Mateo Ortiz,  MATEO.ORTIZ26@CORREO.COM ,AR,SKU-0028,3,entregado
+PED-00097,24-Sep-2025,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0028,2,pendiente
+PED-00072,2025-02-09,Isabel Flores,  ISABEL.FLORES4@CORREO.COM ,DE,SKU-0025,3,entregado
+PED-00017,2025-02-02,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0029,4,pendiente
+PED-00018,2025-01-30,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0001,3,pendiente
+PED-00022,02/07/2025,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0014,3,pendiente
+PED-00087,15/04/2025,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0029,1,cancelado
+PED-00073,24-Sep-2025,Ricardo Ortiz,ricardo.ortiz11@correo.com,DE,SKU-0030,1,entregado
+PED-00092,2025-08-28,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0027,1,Pendiente 
+PED-00046,2025-02-24,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0004,1,entregado
+PED-00100,2025-04-05,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0025,1,entregado
+PED-00004,2025-11-16,Daniela Rojas,daniela.rojas92@correo.com, br,SKU-0020,1,entregado
+PED-00016,29-Oct-2025,Camila Herrera,camila.herrera52@correo.com,AR,SKU-0030,2,pendiente
+PED-00084,10-Jul-2025,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0024,3,ENTREGADO
+PED-00098,2025-06-14,Gabriel Ortiz,gabriel.ortiz30@correo.com,CO,SKU-0023,4,cancelado
+PED-00080,2025-02-17,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0014,2,entregado
+PED-00077,2025-04-02,Gabriel Flores,gabriel.flores52@correo.com, us,SKU-0023,2,enviado
+PED-00031,21/09/2025,Sofía Flores,sofia.flores76@correo.com, ar,SKU-0021,3,entregado
+PED-00082,2025-01-15,Luis Rodríguez,luis.rodriguez84@correo.com,DE,SKU-0028,4,enviado
+PED-00054,02/03/2025,Luis Rodríguez,luis.rodriguez84@correo.com,DE,SKU-0028,3,entregado
+PED-00088,2025-03-16,Luis Flores,luis.flores70@correo.com,AR,SKU-0026,3,cancelado
+PED-00102,2025-07-16,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0017,4,cancelado
+PED-90007,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,0,enviado
+PED-00044,21/09/2025,Gabriel Navarro,  GABRIEL.NAVARRO15@CORREO.COM ,US,SKU-0001,3,cancelado
+PED-00009,2025-06-26,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0016,3,enviado
+PED-00110,16/02/2025,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0003,1,enviado
+PED-00071,25/09/2025,María Pérez,maria.perez58@correo.com,DE,SKU-0011,3,entregado
+PED-00095,2025-03-10,Valeria Vargas,valeria.vargas35@correo.com,EC,SKU-0013,1,pendiente
+PED-00028,2025-10-05,Isabel Castro,isabel.castro50@correo.com,PE,SKU-0009,1,cancelado
+PED-00112,2025-06-30,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0015,1,enviado
+PED-00051,2025-04-01,Valeria Vargas,valeria.vargas35@correo.com,EC,SKU-0028,3,enviado
+PED-00087,2025-04-15,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0007,4,cancelado
+PED-00114,2025-05-02,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0017,4,enviado
+PED-00007,2025-09-29,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0029,2,enviado
+PED-00062,2025-09-21,Gabriel Gómez,  GABRIEL.GOMEZ84@CORREO.COM ,AR,SKU-0012,1,entregado
+PED-00012,2025-06-30,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0022,1,enviado
+PED-00068,04/09/2025,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0027,4,entregado
+PED-00053,2025-12-03,Mateo Rodríguez,mateo.rodriguez1@correo.com,MX,SKU-0014,3,cancelado
+PED-00073,2025-09-24,Ricardo Ortiz,ricardo.ortiz11@correo.com,DE,SKU-0004,2,entregado
+PED-00120,2025-12-12,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0019,1,entregado
+PED-00013,2025-05-24,Elena Rodríguez,  ELENA.RODRIGUEZ77@CORREO.COM ,BR,SKU-0024,3,entregado
+PED-00007,2025-09-29,Sofía Flores,  SOFIA.FLORES76@CORREO.COM ,AR,SKU-0006,3,enviado
+PED-00040,19-Jul-2025,Gabriel Castro,gabriel.castro68@correo.com, ar,SKU-0002,3,entregado
+PED-00074,2025-04-18,Gabriel Ortiz,gabriel.ortiz30@correo.com,CO,SKU-0028,2,entregado
+PED-00110,2025-02-16,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0009,3,enviado
+PED-90003,2025-13-45,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,2,enviado
+PED-00062,2025-09-21,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0021,2,ENTREGADO
+PED-00010,2025-04-01,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0004,2,entregado
+PED-00041,2025-10-05,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0013,1,entregado
+PED-00089,2025-09-24,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0027,4,entregado
+PED-00048,2025-12-16,Daniela Flores,daniela.flores67@correo.com,ES,SKU-0012,1,entregado
+PED-00005,2025-04-11,Lucía Gómez,lucia.gomez72@correo.com,BR,SKU-0002,1,cancelado
+PED-00108,2025-12-28,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0029,3,cancelado
+PED-00001,27/06/2025,Andrés Vargas,andres.vargas59@correo.com,PE,SKU-0030,1,cancelado
+PED-00020,2025-11-17,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0002,3,cancelado
+PED-00021,2025-08-25,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0029,3,entregado
+PED-00016,29-Oct-2025,Camila Herrera,camila.herrera52@correo.com,AR,SKU-0030,2,pendiente
+PED-00104,2025-09-24,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0012,2,enviado
+PED-00007,2025-09-29,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0005,4,enviado
+PED-00112,2025-06-30,Valeria Torres,  VALERIA.TORRES16@CORREO.COM ,DE,SKU-0003,1,enviado
+PED-00119,2025-10-30,Isabel Flores,isabel.flores26@correo.com,US,SKU-0004,3,pendiente
+PED-00033,2025-12-14,Tomás Castro,tomas.castro61@correo.com,PE,SKU-0030,4,entregado
+PED-00040,19/07/2025,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0010,2,entregado
+PED-00097,2025-09-24,Sofía Herrera,  SOFIA.HERRERA29@CORREO.COM ,ES,SKU-0029,3,pendiente
+PED-90002,2025-11-25,Camila Ruiz,correo-invalido,US,SKU-0022,2,enviado
+PED-00118,14/07/2025,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0016,3,pendiente
+PED-00085,2025-06-08,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0030,1,cancelado
+PED-00118,2025-07-14,Paula Vargas,paula.vargas45@correo.com,MX,SKU-0014,1,pendiente
+PED-00070,2025-12-05,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0025,4,entregado
+PED-00008,2025-09-30,Daniela Rojas,daniela.rojas92@correo.com,BR,SKU-0013,3,entregado
+PED-00104,2025-09-24,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0019,1,enviado
+PED-00011,2025-01-03,Tomás Castro,tomas.castro61@correo.com,PE,SKU-0011,2,pendiente
+PED-00070,2025-12-05,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0028,1,entregado
+PED-00047,12-Nov-2025,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0012,1,entregado
+PED-00023,2025-03-04,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0019,3,entregado
+PED-00082,2025-01-15,Luis Rodríguez,luis.rodriguez84@correo.com,DE,SKU-0027,4,enviado
+PED-00056,2025-05-31,Camila Herrera,camila.herrera52@correo.com,AR,SKU-0021,4,entregado
+PED-00020,2025-11-17,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0030,2,cancelado
+PED-00061,18-May-2025,Isabel Castro,isabel.castro50@correo.com,PE,SKU-0025,2,entregado
+PED-00049,2025-12-05,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0011,4,enviado
+PED-00063,2025-06-18,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0007,2,enviado
+PED-00092,2025-08-28,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0017,3,entregado
+PED-00026,2025-07-16,Andrés Morales,andres.morales59@correo.com,CO,SKU-0025,4,entregado
+PED-00029,2025-05-22,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0014,3,entregado
+PED-00014,16/05/2025,Paula Ortiz,paula.ortiz75@correo.com,BR,SKU-0006,1,pendiente
+PED-90001,2025-11-25,Camila Ruiz,,US,SKU-0022,2,enviado
+PED-00045,2025-04-21,Gabriel Flores,gabriel.flores52@correo.com,US,SKU-0020,2,entregado
+PED-00109,2025-08-28,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0029,1,entregado.
+PED-00082,2025-01-15,Luis Rodríguez,  LUIS.RODRIGUEZ84@CORREO.COM ,DE,SKU-0007,1,enviado
+PED-00093,2025-02-11,Lucía Gómez,lucia.gomez72@correo.com,BR,SKU-0003,4,entregado
+PED-00046,2025-02-24,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0028,4,entregado
+PED-00076,2025-11-07,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0024,1,entregado
+PED-00055,2025-10-07,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0008,2,cancelado
+PED-00076,2025-11-07,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0005,1,entregado
+PED-00054,2025-03-02,Luis Rodríguez,luis.rodriguez84@correo.com,DE,SKU-0027,4,entregado
+PED-00002,2025-09-01,María Pérez,maria.perez58@correo.com,DE,SKU-0015,4, Enviado
+PED-00027,23-Apr-2025,Isabel Castro,isabel.castro50@correo.com,PE,SKU-0018,1,enviado
+PED-00067,08-Sep-2025,Daniela Silva,  DANIELA.SILVA61@CORREO.COM ,BR,SKU-0021,2,entregado
+PED-00048,16/12/2025,Daniela Flores,daniela.flores67@correo.com,ES,SKU-0025,3,entregado
+PED-00091,2025-11-08,Gabriel Ruiz,gabriel.ruiz66@correo.com,ES,SKU-0002,3,cancelado
+PED-00044,2025-09-21,Gabriel Navarro,gabriel.navarro15@correo.com,US,SKU-0025,1,cancelado
+PED-00064,2025-10-18,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0019,1,entregado
+PED-00098,2025-06-14,Gabriel Ortiz,gabriel.ortiz30@correo.com,CO,SKU-0008,2,cancelado
+PED-00037,2025-12-26,Ricardo Ortiz,ricardo.ortiz11@correo.com,DE,SKU-0021,2,entregado
+PED-00092,2025-08-28,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0026,3,entregado
+PED-00068,2025-09-04,Paula Rojas,paula.rojas66@correo.com,CO,SKU-0025,2,entregado
+PED-00078,2025-03-28,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0006,4,enviado
+PED-00108,2025-12-28,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0018,4,cancelado
+PED-00114,2025-05-02,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0025,3,enviado
+PED-00089,2025-09-24,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0012,2,entregado
+PED-00071,2025-09-25,María Pérez,maria.perez58@correo.com,DE,SKU-0016,3,entregado
+PED-00042,2025-11-28,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0026,1,entregado
+PED-00066,2025-12-03,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0011,3,cancelado
+PED-00075,2025-10-14,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0012,4,cancelado
+PED-00115,2025-12-02,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0001,1,enviado
+PED-00039,2025-10-26,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0013,1,entregado
+PED-00111,2025-05-13,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0018,4,pendiente
+PED-00009,2025-06-26,Isabel Flores,isabel.flores4@correo.com,DE,SKU-0015,4,enviado
+PED-00085,2025-06-08,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0015,4,cancelado
+PED-00064,2025-10-18,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0017,2,entregado
+PED-00079,15/01/2025,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0017,3,entregado
+PED-00096,01/10/2025,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0002,1,entregado
+PED-00119,2025-10-30,Isabel Flores,isabel.flores26@correo.com,US,SKU-0009,4,pendiente
+PED-00103,2025-05-31,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0009,1,enviado
+PED-00073,2025-09-24,Ricardo Ortiz,ricardo.ortiz11@correo.com,DE,SKU-0020,4,entregado
+PED-00084,10/07/2025,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0028,4,enviado
+PED-00055,2025-10-07,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0011,1,cancelado
+PED-00112,2025-06-30,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0013,2,enviado
+PED-00117,2025-03-18,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0016,2,cancelado
+PED-00024,2025-10-15,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0006,1,pendiente
+PED-00115,02-Dec-2025,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0003,3,enviado
+PED-00091,2025-11-08,Gabriel Ruiz,gabriel.ruiz66@correo.com,ES,SKU-0030,3,cancelado
+PED-00006,25/11/2025,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0023,1,enviado
+PED-00097,2025-09-24,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0011,4,pendiente
+PED-00065,2025-08-03,Camila Herrera,camila.herrera52@correo.com,AR,SKU-0018,2,pendiente
+PED-00022,2025-07-02,Ricardo Flores,ricardo.flores83@correo.com, br,SKU-0023,1,pendiente
+PED-90005,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-7777,2,enviado
+PED-00058,2025-06-30,Daniela Rojas,daniela.rojas92@correo.com,BR,SKU-0002,4,cancelado
+PED-00044,2025-09-21,Gabriel Navarro,gabriel.navarro15@correo.com,US,SKU-0021,3, Enviado
+PED-00034,2025-04-30,Mateo Ortiz,mateo.ortiz26@correo.com,AR,SKU-0011,2,entregado
+PED-00107,2025-09-26,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0009,1,entregado
+PED-00047,2025-11-12,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0016,2,entregado
+PED-00101,2025-09-01,Elena Mendoza,elena.mendoza99@correo.com,ES,SKU-0016,1,entregado
+PED-00069,2025-05-21,Mateo Ortiz,mateo.ortiz26@correo.com,AR,SKU-0010,4,entregado
+PED-90009,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,-3,enviado
+PED-00111,2025-05-13,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0024,2,pendiente
+PED-00077,2025-04-02,Gabriel Flores,gabriel.flores52@correo.com,US,SKU-0018,3,enviado
+PED-00025,2025-09-25,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0010,2,entregado
+PED-00050,2025-10-15,María Pérez,  MARIA.PEREZ58@CORREO.COM , de,SKU-0030,4,entregado
+PED-00069,2025-05-21,Mateo Ortiz,mateo.ortiz26@correo.com,AR,SKU-0013,1,entregado
+PED-00080,2025-02-17,Valeria Torres,valeria.torres16@correo.com,DE,SKU-0005,1,entregado
+PED-00042,2025-11-28,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0012,2,entregado
+PED-00075,14/10/2025,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0021,2,cancelado
+PED-00017,2025-02-02,Daniela Silva,daniela.silva61@correo.com,BR,SKU-0028,3,pendiente
+PED-00120,12-Dec-2025,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0010,3,entregado
+PED-00028,2025-10-05,Isabel Castro,isabel.castro50@correo.com,PE,SKU-0029,2,cancelado
+PED-00013,2025-05-24,Elena Rodríguez,elena.rodriguez77@correo.com, br,SKU-0007,3,entregado
+PED-00099,2025-06-10,María Pérez,maria.perez58@correo.com,DE,SKU-0016,2,entregado
+PED-00021,2025-08-25,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0004,3,entregado
+PED-00041,2025-10-05,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0005,2,entregado
+PED-00083,2025-03-29,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0022,4,enviado
+PED-00086,2025-03-01,Jorge Flores,jorge.flores17@correo.com, ec,SKU-0023,2,pendiente
+PED-00028,2025-10-05,Isabel Castro,  ISABEL.CASTRO50@CORREO.COM ,PE,SKU-0013,2,cancelado
+PED-00051,2025-04-01,Valeria Vargas,valeria.vargas35@correo.com,EC,SKU-0008,3,enviado
+PED-00094,2025-02-25,Mateo Rodríguez,mateo.rodriguez1@correo.com,MX,SKU-0026,4,entregado
+PED-00088,2025-03-16,Luis Flores,luis.flores70@correo.com,AR,SKU-0009,4,cancelado
+PED-00114,2025-05-02,Javier Mendoza,javier.mendoza62@correo.com,BR,SKU-0007,3,enviado
+PED-00086,2025-03-01,Jorge Flores,  JORGE.FLORES17@CORREO.COM ,EC,SKU-0022,1,pendiente
+PED-00025,25/09/2025,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0001,3, Enviado
+PED-00025,2025-09-25,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0021,4,entregado
+PED-00004,2025-11-16,Daniela Rojas,daniela.rojas92@correo.com,BR,SKU-0008,4,entregado
+PED-00070,2025-12-05,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0018,3,entregado
+PED-00076,2025-11-07,Gabriel Castro,  GABRIEL.CASTRO68@CORREO.COM ,AR,SKU-0026,3, Enviado
+PED-00013,2025-05-24,Elena Rodríguez,elena.rodriguez77@correo.com,BR,SKU-0019,2,entregado
+PED-00021,25-Aug-2025,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0022,4,entregado
+PED-00103,2025-05-31,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0011,4,enviado
+PED-00040,2025-07-19,Gabriel Castro,gabriel.castro68@correo.com,AR,SKU-0009,2,entregado
+PED-00108,2025-12-28,Isabel Ortiz,isabel.ortiz86@correo.com,CO,SKU-0004,1,cancelado
+PED-00038,2025-06-03,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0009,1,entregado
+PED-00060,2025-01-07,Luis Rodríguez,luis.rodriguez84@correo.com, de,SKU-0021,1,pendiente
+PED-00052,2025-10-30,Andrés Morales,andres.morales59@correo.com,CO,SKU-0005,4,entregado.
+PED-00078,2025-03-28,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0002,2,enviado
+PED-00091,08/11/2025,Gabriel Ruiz,  GABRIEL.RUIZ66@CORREO.COM ,ES,SKU-0023,1,cancelado
+PED-00057,2025-06-18,Luis Flores,luis.flores70@correo.com,AR,SKU-0004,2,cancelado
+PED-00031,2025-09-21,Sofía Flores,sofia.flores76@correo.com,AR,SKU-0017,1,entregado
+PED-00038,2025-06-03,Mateo Ruiz,mateo.ruiz55@correo.com,CO,SKU-0005,2,entregado
+PED-00104,24-Sep-2025,Sofía Herrera,sofia.herrera29@correo.com,ES,SKU-0004,2,enviado
+PED-00116,2025-10-18,Isabel Flores,isabel.flores97@correo.com,DE,SKU-0027,4,entregado
+PED-00090,15-Mar-2025,Paula Ortiz,paula.ortiz75@correo.com,BR,SKU-0012,4,entregado
+PED-00057,2025-06-18,Luis Flores,luis.flores70@correo.com,AR,SKU-0011,4,cancelado
+PED-00094,2025-02-25,Mateo Rodríguez,mateo.rodriguez1@correo.com, mx,SKU-0015,2,entregado
+PED-00056,2025-05-31,Camila Herrera,  CAMILA.HERRERA52@CORREO.COM ,AR,SKU-0013,1,entregado
+PED-00035,2025-08-24,Daniela Flores,daniela.flores67@correo.com,ES,SKU-0026,3,cancelado
+PED-00118,2025-07-14,Paula Vargas,  PAULA.VARGAS45@CORREO.COM ,MX,SKU-0021,3,pendiente
+PED-00048,2025-12-16,Daniela Flores,daniela.flores67@correo.com,ES,SKU-0003,4,entregado
+PED-00106,03/01/2025,Javier Herrera,javier.herrera85@correo.com,EC,SKU-0002,3,enviado
+PED-00010,01-Apr-2025,Gabriel Gómez,gabriel.gomez84@correo.com,AR,SKU-0016,3,entregado
+PED-00101,01/09/2025,Elena Mendoza,elena.mendoza99@correo.com,ES,SKU-0017,4, Enviado
+PED-90006,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-9001,2,enviado
+PED-00081,2025-01-04,Gabriel Morales,gabriel.morales13@correo.com,CL,SKU-0012,3,pendiente
+PED-00058,2025-06-30,Daniela Rojas,daniela.rojas92@correo.com,BR,SKU-0030,2,cancelado
+PED-00024,2025-10-15,Jorge Flores,jorge.flores17@correo.com,EC,SKU-0004,1,pendiente
+PED-00030,2025-10-31,Andrés Gómez,andres.gomez54@correo.com,PE,SKU-0018,1,pendiente
+PED-90011,2025-11-25,Cliente Extranjero,nuevo.cliente@correo.com,XX,SKU-0022,2,enviado
+PED-00002,2025-09-01,María Pérez,  MARIA.PEREZ58@CORREO.COM ,DE,SKU-0010,1,entregado
+PED-00094,2025-02-25,Mateo Rodríguez,mateo.rodriguez1@correo.com,MX,SKU-0019,1,entregado
+PED-00039,2025-10-26,Ana Gómez,ana.gomez50@correo.com,CO,SKU-0002,2,entregado
+PED-00074,2025-04-18,Gabriel Ortiz,gabriel.ortiz30@correo.com,CO,SKU-0005,4,entregado
+PED-00110,2025-02-16,Ricardo Flores,ricardo.flores83@correo.com,BR,SKU-0007,1,enviado
+PED-00006,2025-11-25,Camila Ruiz,camila.ruiz24@correo.com,US,SKU-0022,2,enviado
